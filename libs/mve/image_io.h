@@ -116,7 +116,7 @@ load_png_file_headers (std::string const& filename);
  */
 void
 save_png_file (ByteImage::ConstPtr image,
-    std::string const& filename, int compression_level = 1);
+    std::string const& filename, int compression_level = 6);
 
 #endif /* MVE_NO_PNG_SUPPORT */
 
