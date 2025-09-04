@@ -159,6 +159,8 @@ load_ply_mesh (std::string const& filename)
     bool reading_faces = false;
     bool reading_grid = false;
     bool reading_tristrips = false;
+    int face_num_size_bytes = 1;
+
     std::size_t skip_bytes = 0;
 
     while (input.good())
@@ -319,8 +321,11 @@ load_ply_mesh (std::string const& filename)
             }
             else if (reading_faces)
             {
-                if (header[1] == "list")
+                if (header[1] == "list"){
                     f_format.push_back(PLY_F_VERTEX_INDICES);
+                    if (header[2] == "uint8" || header[2] == "uchar") face_num_size_bytes = 1;
+                    else if (header[2] == "int" || header[2] == "uint32") face_num_size_bytes = 4;
+                }
                 else if (header[1] == "int")
                     f_format.push_back(PLY_F_IGNORE_UINT32);
                 else if (header[1] == "uchar")
@@ -535,7 +540,12 @@ load_ply_mesh (std::string const& filename)
                 case PLY_F_VERTEX_INDICES:
                 {
                     /* Read the amount of vertex indices for the face. */
-                    unsigned char n_verts = ply_read_value<unsigned char>(input, ply_format);
+                    unsigned char n_verts;
+                    if (face_num_size_bytes == 1){
+                        n_verts = ply_read_value<unsigned char>(input, ply_format);
+                    }else{
+                        n_verts = static_cast<unsigned char>(ply_read_value<uint32_t>(input, ply_format));
+                    }
 
                     if (n_verts == 3)
                     {
