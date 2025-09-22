@@ -104,10 +104,6 @@ TriangleMesh::recalc_normals (bool face, bool vertex)
             //float angle2 = std::acos((-ab).dot(bc) / (abl * bcl));
             //float angle3 = std::acos(ca.dot(-bc) / (cal * bcl));
 
-            this->vertex_normals[ia] += fn * angle1;
-            this->vertex_normals[ib] += fn * angle2;
-            this->vertex_normals[ic] += fn * angle3;
-
             if (MATH_ISNAN(angle1) || MATH_ISNAN(angle2) || MATH_ISNAN(angle3))
             {
                 std::cout << "NAN error in " << __FILE__ << ":" << __LINE__
@@ -115,6 +111,10 @@ TriangleMesh::recalc_normals (bool face, bool vertex)
                     << " (" << abl << " / " << bcl << " / " << cal << ")"
                     << " [" << ratio1 << " / " << ratio2 << " / " << ratio3
                     << "]" << std::endl;
+            }else{
+                this->vertex_normals[ia] += fn * angle1;
+                this->vertex_normals[ib] += fn * angle2;
+                this->vertex_normals[ic] += fn * angle3;
             }
         }
 
